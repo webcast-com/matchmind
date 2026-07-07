@@ -18,7 +18,7 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+export const App = () => (
   <QueryClientProvider client={queryClient}>
     <UserProvider>
       <UpgradeProvider>
@@ -43,4 +43,21 @@ const App = () => (
   </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+let root: ReturnType<typeof createRoot> | null = null;
+const rootElement = document.getElementById("root");
+
+if (rootElement) {
+  if (!root) {
+    root = createRoot(rootElement);
+  }
+  root.render(<App />);
+}
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    if (root) {
+      root.unmount();
+      root = null;
+    }
+  });
+}
