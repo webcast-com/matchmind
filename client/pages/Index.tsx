@@ -14,30 +14,30 @@ export default function Index() {
 
   const adjustScore = (matchId: string, side: 'home' | 'away', delta: number) => {
     const match = UPCOMING_MATCHES.find(m => m.id === matchId);
-    if (match?.tier === 'premium' && !isPremium) {
+    if (match && (match.tier as string) === 'premium' && !isPremium) {
       setShowUpgradeModal(true);
       return;
     }
 
     setUserPredictions(prev => {
       const pred = prev[matchId] || { home: null, away: null };
-      const current = pred[side] === null ? 0 : pred[side];
+      const current = pred[side] === null ? 0 : (pred[side] as number);
       const newVal = Math.max(0, Math.min(9, current + delta));
-      
+
       return {
         ...prev,
         [matchId]: { ...pred, [side]: newVal }
-      };
+      } as Record<string, { home: number | null; away: number | null }>;
     });
   };
 
   const filteredMatches = UPCOMING_MATCHES.filter(m => {
-    if (currentTier !== 'all' && m.tier !== currentTier) return false;
+    if (currentTier !== 'all' && (m.tier as string) !== currentTier) return false;
     return true;
   });
 
-  const freeCount = UPCOMING_MATCHES.filter(m => m.tier === 'free').length;
-  const premiumCount = UPCOMING_MATCHES.filter(m => m.tier === 'premium').length;
+  const freeCount = UPCOMING_MATCHES.filter(m => (m.tier as string) === 'free').length;
+  const premiumCount = UPCOMING_MATCHES.filter(m => (m.tier as string) === 'premium').length;
 
   return (
     <div style={{ background: 'hsl(var(--bg))' }} className="text-white">
@@ -171,7 +171,7 @@ export default function Index() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredMatches.map(m => {
               const pred = userPredictions[m.id] || { home: null, away: null };
-              const isPremiumMatch = m.tier === 'premium';
+              const isPremiumMatch = (m.tier as string) === 'premium';
               const locked = isPremiumMatch && !isPremium;
 
               return (

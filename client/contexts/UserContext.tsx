@@ -6,7 +6,7 @@ interface UserContextType {
   userPoints: number;
   setUserPoints: (value: number) => void;
   userPredictions: Record<string, { home: number | null; away: number | null }>;
-  setUserPredictions: (value: Record<string, { home: number | null; away: number | null }>) => void;
+  setUserPredictions: (value: Record<string, { home: number | null; away: number | null }> | ((prev: Record<string, { home: number | null; away: number | null }>) => Record<string, { home: number | null; away: number | null }>)) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
