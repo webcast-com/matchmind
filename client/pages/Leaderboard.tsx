@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useUser } from '@/contexts/UserContext';
 import { useUpgrade } from '@/contexts/UpgradeContext';
 import { LEADERBOARD_DATA } from '@/data/matches';
 
 export default function Leaderboard() {
+  const { userPoints } = useUser();
   const { setShowUpgradeModal } = useUpgrade();
   const [currentLeaderboard, setCurrentLeaderboard] = useState('weekly');
   const leaderboardEntries = LEADERBOARD_DATA[currentLeaderboard as keyof typeof LEADERBOARD_DATA] || [];
@@ -27,14 +29,20 @@ export default function Leaderboard() {
             <a href="/leaderboard" className="nav-link active text-sm font-semibold" style={{ color: 'hsl(var(--muted))', textDecoration: 'none' }}>Leaderboard</a>
           </div>
 
-          <button
-            onClick={() => setShowUpgradeModal(true)}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(135deg,rgba(255,215,64,0.15),rgba(255,170,0,0.1))', color: 'hsl(var(--premium))', border: '1px solid rgba(255,215,64,0.25)', cursor: 'pointer' }}
-          >
-            <i className="fas fa-crown"></i>
-            <span>Go Premium</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold" style={{ background: 'rgba(0,230,118,0.1)', color: 'hsl(var(--accent))', border: '1px solid rgba(0,230,118,0.2)' }}>
+              <i className="fas fa-coins text-xs"></i>
+              <span>{userPoints}</span> pts
+            </div>
+            <button
+              onClick={() => setShowUpgradeModal(true)}
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
+              style={{ background: 'linear-gradient(135deg,rgba(255,215,64,0.15),rgba(255,170,0,0.1))', color: 'hsl(var(--premium))', border: '1px solid rgba(255,215,64,0.25)', cursor: 'pointer' }}
+            >
+              <i className="fas fa-crown"></i>
+              <span>Go Premium</span>
+            </button>
+          </div>
         </div>
       </nav>
 
