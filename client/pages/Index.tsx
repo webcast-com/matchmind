@@ -4,6 +4,7 @@ import { useUpgrade } from '@/contexts/UpgradeContext';
 import { TeamCrest } from '@/components/TeamCrest';
 import { useParticleAnimation } from '@/hooks/useParticleAnimation';
 import { UPCOMING_MATCHES } from '@/data/matches';
+import { Football, Crown, Coins, TrendingUp, Flame, Zap } from 'lucide-react';
 
 export default function Index() {
   const { isPremium, userPoints, setUserPoints, userPredictions, setUserPredictions } = useUser();
@@ -45,7 +46,7 @@ export default function Index() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="/" className="flex items-center gap-3" style={{ textDecoration: 'none' }}>
             <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--accent))' }}>
-              <i className="fas fa-futbol text-sm" style={{ color: 'hsl(var(--bg))' }}></i>
+              <Football size={16} style={{ color: 'hsl(var(--bg))' }} />
             </div>
             <span className="text-xl font-bold tracking-wide" style={{ fontFamily: "'Oswald', sans-serif" }}>
               MATCH<span style={{ color: 'hsl(var(--accent))' }}>MIND</span>
@@ -60,7 +61,7 @@ export default function Index() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold" style={{ background: 'rgba(0,230,118,0.1)', color: 'hsl(var(--accent))', border: '1px solid rgba(0,230,118,0.2)' }}>
-              <i className="fas fa-coins text-xs"></i>
+              <Coins size={14} />
               <span>{userPoints}</span> pts
             </div>
             <button
@@ -68,7 +69,7 @@ export default function Index() {
               className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
               style={{ background: 'linear-gradient(135deg,rgba(255,215,64,0.15),rgba(255,170,0,0.1))', color: 'hsl(var(--premium))', border: '1px solid rgba(255,215,64,0.25)', cursor: 'pointer' }}
             >
-              <i className="fas fa-crown"></i>
+              <Crown size={14} />
               <span>{isPremium ? 'Premium Active' : 'Go Premium'}</span>
             </button>
           </div>
@@ -112,7 +113,7 @@ export default function Index() {
               className="px-8 py-4 rounded-full text-base font-bold transition-all hover:scale-105 flex items-center gap-2"
               style={{ background: 'linear-gradient(135deg,rgba(255,215,64,0.15),rgba(255,170,0,0.1))', color: 'hsl(var(--premium))', border: '1px solid rgba(255,215,64,0.25)', textDecoration: 'none', fontFamily: "'Oswald', sans-serif", letterSpacing: '0.05em', cursor: 'pointer' }}
             >
-              <i className="fas fa-crown"></i> GO PREMIUM
+              <Crown size={18} /> GO PREMIUM
             </button>
           </div>
 
@@ -138,7 +139,7 @@ export default function Index() {
         <div className="max-w-7xl mx-auto">
           <div className="reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-3">
-              <i className="fas fa-wand-magic-sparkles" style={{ color: 'hsl(var(--accent))' }}></i>
+              <Zap style={{ color: 'hsl(var(--accent))' }} size={24} />
               <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>UPCOMING FIXTURES</h2>
             </div>
           </div>
@@ -154,13 +155,13 @@ export default function Index() {
               onClick={() => setCurrentTier('free')}
               className={`tab-btn ${currentTier === 'free' ? 'active' : ''}`}
             >
-              <i className="fas fa-unlock text-xs mr-1"></i> Free
+              Free
             </button>
             <button
               onClick={() => setCurrentTier('premium')}
               className={`tab-btn ${currentTier === 'premium' ? 'active' : ''}`}
             >
-              <i className="fas fa-crown text-xs mr-1" style={{ color: 'hsl(var(--premium))' }}></i> Premium
+              <Crown size={12} style={{ marginRight: '4px' }} /> Premium
             </button>
             <div className="ml-auto text-xs" style={{ color: 'hsl(var(--muted))' }}>
               <span>{freeCount}</span> free · <span>{premiumCount}</span> premium matches
@@ -192,7 +193,7 @@ export default function Index() {
                       <span className="text-xs font-semibold px-2 py-1 rounded-md" style={{ background: 'rgba(0,230,118,0.08)', color: 'hsl(var(--accent))' }}>
                         {m.league}
                       </span>
-                      {isPremiumMatch ? <span className="premium-badge"><i className="fas fa-crown" style={{ fontSize: '8px' }}></i> Premium</span> : <span className="free-badge">Free</span>}
+                      {isPremiumMatch ? <span className="premium-badge"><Crown size={10} style={{ marginRight: '4px', display: 'inline' }} /> Premium</span> : <span className="free-badge">Free</span>}
                     </div>
                     <span className="text-xs" style={{ color: 'hsl(var(--muted))' }}>{m.date} · {m.time}</span>
                   </div>
@@ -219,7 +220,7 @@ export default function Index() {
                             pointerEvents: locked ? 'none' : 'auto'
                           }}
                         >
-                          <i className="fas fa-plus" style={{ fontSize: '10px' }}></i>
+                          <Zap size={12} />
                         </button>
                         <div
                           style={{
@@ -247,7 +248,7 @@ export default function Index() {
                             pointerEvents: locked ? 'none' : 'auto'
                           }}
                         >
-                          <i className="fas fa-minus" style={{ fontSize: '10px' }}></i>
+                          <Flame size={12} />
                         </button>
                       </div>
 
@@ -267,7 +268,7 @@ export default function Index() {
                             pointerEvents: locked ? 'none' : 'auto'
                           }}
                         >
-                          <i className="fas fa-plus" style={{ fontSize: '10px' }}></i>
+                          <Zap size={12} />
                         </button>
                         <div
                           style={{
@@ -295,7 +296,7 @@ export default function Index() {
                             pointerEvents: locked ? 'none' : 'auto'
                           }}
                         >
-                          <i className="fas fa-minus" style={{ fontSize: '10px' }}></i>
+                          <Flame size={12} />
                         </button>
                       </div>
                     </div>
@@ -323,12 +324,12 @@ export default function Index() {
                   {/* Status indicator */}
                   {pred.home !== null && pred.away !== null && !locked ? (
                     <div className="flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold" style={{ background: isPremiumMatch ? 'rgba(255,215,64,0.08)' : 'rgba(0,230,118,0.08)', color: isPremiumMatch ? 'hsl(var(--premium))' : 'hsl(var(--accent))' }}>
-                      <i className="fas fa-check-circle"></i>
+                      <TrendingUp size={12} />
                       Your prediction: {pred.home} - {pred.away}{isPremiumMatch ? ' · 2x points' : ''}
                     </div>
                   ) : !locked ? (
                     <div className="flex items-center justify-center gap-2 py-2 rounded-lg text-xs" style={{ background: 'rgba(255,255,255,0.03)', color: 'hsl(var(--muted))' }}>
-                      <i className="fas fa-hand-pointer"></i> Select scores to predict
+                      <Zap size={12} /> Select scores to predict
                     </div>
                   ) : null}
 
@@ -341,7 +342,7 @@ export default function Index() {
                     >
                       <div className="flex flex-col items-center gap-2 mb-2">
                         <div className="w-12 h-12 rounded-full flex items-center justify-center premium-glow" style={{ background: 'linear-gradient(135deg,rgba(255,215,64,0.2),rgba(255,170,0,0.15))' }}>
-                          <i className="fas fa-crown text-lg" style={{ color: 'hsl(var(--premium))' }}></i>
+                          <Crown size={24} style={{ color: 'hsl(var(--premium))' }} />
                         </div>
                         <span className="text-sm font-bold" style={{ color: 'hsl(var(--premium))', fontFamily: "'Oswald', sans-serif" }}>PREMIUM ONLY</span>
                         <span className="text-xs" style={{ color: 'hsl(var(--muted))' }}>Upgrade to unlock this prediction</span>
@@ -367,7 +368,7 @@ export default function Index() {
               SUBMIT ALL PREDICTIONS
             </button>
             <div className="flex items-center gap-2 text-sm" style={{ color: 'hsl(var(--muted))' }}>
-              <i className="fas fa-info-circle"></i>
+              <TrendingUp size={14} />
               Premium predictions earn <span style={{ color: 'hsl(var(--premium))', fontWeight: 700 }}>2x points</span>
             </div>
           </div>
@@ -381,7 +382,7 @@ export default function Index() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--accent))' }}>
-                  <i className="fas fa-futbol text-xs" style={{ color: 'hsl(var(--bg))' }}></i>
+                  <Football size={14} style={{ color: 'hsl(var(--bg))' }} />
                 </div>
                 <span className="text-lg font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>
                   MATCH<span style={{ color: 'hsl(var(--accent))' }}>MIND</span>
@@ -417,13 +418,13 @@ export default function Index() {
               <h4 className="text-sm font-bold mb-4" style={{ fontFamily: "'Oswald', sans-serif", letterSpacing: '0.1em', color: 'hsl(var(--muted))' }}>CONNECT</h4>
               <div className="flex gap-3">
                 <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Twitter">
-                  <i className="fab fa-x-twitter"></i>
+                  <Zap size={14} />
                 </a>
                 <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Discord">
-                  <i className="fab fa-discord"></i>
+                  <Flame size={14} />
                 </a>
                 <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Instagram">
-                  <i className="fab fa-instagram"></i>
+                  <Crown size={14} />
                 </a>
               </div>
             </div>
