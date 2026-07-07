@@ -26,11 +26,27 @@ export default function Index() {
     { id: 'u5', home: 'Aston Villa', away: 'Brighton', date: 'Sat 14 Dec', time: '15:00', league: 'Premier League', homeWin: 45, draw: 28, awayWin: 27, tier: 'free' as const },
   ];
 
+  const liveMatches = [
+    { id: 'l1', home: 'Arsenal', away: 'Chelsea', homeScore: 2, awayScore: 1, minute: 67, league: 'Premier League' },
+    { id: 'l2', home: 'Barcelona', away: 'Atletico', homeScore: 1, awayScore: 1, minute: 45, league: 'La Liga' },
+    { id: 'l3', home: 'Bayern', away: 'Dortmund', homeScore: 3, awayScore: 0, minute: 78, league: 'Bundesliga' },
+  ];
+
+  const pastResults = [
+    { home: 'Man City', away: 'Arsenal', homeScore: 1, awayScore: 1, league: 'Premier League', userPred: { home: 2, away: 1 }, points: 5, tier: 'free' as const },
+    { home: 'Liverpool', away: 'Real Madrid', homeScore: 2, awayScore: 0, league: 'Champions League', userPred: { home: 2, away: 0 }, points: 30, tier: 'premium' as const },
+    { home: 'Barcelona', away: 'PSG', homeScore: 3, awayScore: 1, league: 'Champions League', userPred: { home: 2, away: 1 }, points: 15, tier: 'premium' as const },
+    { home: 'Bayern', away: 'Inter', homeScore: 0, awayScore: 1, league: 'Champions League', userPred: { home: 2, away: 1 }, points: 5, tier: 'free' as const },
+  ];
+
   const leaderboardData = {
     weekly: [
       { name: 'FootballGuru99', preds: 24, accuracy: 83, points: 480, streak: 7, tier: 'premium' as const },
       { name: 'GoalLinePro', preds: 22, accuracy: 77, points: 410, streak: 4, tier: 'premium' as const },
       { name: 'PitchReader', preds: 20, accuracy: 75, points: 370, streak: 5, tier: 'free' as const },
+      { name: 'TacticalMind', preds: 24, accuracy: 71, points: 340, streak: 3, tier: 'premium' as const },
+      { name: 'NetBuster', preds: 18, accuracy: 72, points: 310, streak: 6, tier: 'free' as const },
+      { name: 'ScoreOracle', preds: 21, accuracy: 67, points: 290, streak: 2, tier: 'free' as const },
     ],
   };
 
@@ -458,6 +474,122 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Live Matches Section */}
+      <section id="live" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="reveal flex items-center gap-3 mb-10">
+            <span className="live-dot"></span>
+            <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>LIVE MATCHES</h2>
+            <div className="flex-1 h-px ml-4" style={{ background: 'hsl(var(--border))' }}></div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {liveMatches.map(m => (
+              <div key={m.id} className="match-card reveal rounded-2xl p-5" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-semibold px-2 py-1 rounded-md" style={{ background: 'rgba(255,82,82,0.1)', color: 'hsl(var(--danger))' }}>
+                    {m.league}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="live-dot"></span>
+                    <span className="text-sm font-bold" style={{ color: 'hsl(var(--danger))' }}>{m.minute}'</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-3 flex-1">
+                    {getTeamCrest(m.home)}
+                    <span className="font-semibold text-sm truncate">{m.home}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--fg))' }}>
+                      {m.homeScore}
+                    </span>
+                    <span className="text-sm" style={{ color: 'hsl(var(--muted))' }}>-</span>
+                    <span className="text-2xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--fg))' }}>
+                      {m.awayScore}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 flex-1 justify-end">
+                    <span className="font-semibold text-sm truncate text-right">{m.away}</span>
+                    {getTeamCrest(m.away)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div style={{ height: '1px', background: 'linear-gradient(90deg,transparent,hsl(var(--border)),transparent)', maxWidth: '1280px', margin: '0 auto' }}></div>
+
+      {/* Results Section */}
+      <section id="results" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="reveal flex items-center gap-3 mb-10">
+            <i className="fas fa-flag-checkered" style={{ color: 'hsl(var(--accent2))' }}></i>
+            <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>RECENT RESULTS</h2>
+            <div className="flex-1 h-px ml-4" style={{ background: 'hsl(var(--border))' }}></div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {pastResults.map((r, i) => {
+              const exactScore = r.userPred.home === r.homeScore && r.userPred.away === r.awayScore;
+              const correctResult = (r.userPred.home > r.userPred.away && r.homeScore > r.awayScore) || (r.userPred.home < r.userPred.away && r.homeScore < r.awayScore) || (r.userPred.home === r.userPred.away && r.homeScore === r.awayScore);
+
+              let badgeClass = '';
+              let badgeText = '';
+              let badgeColor = '';
+
+              if (exactScore) {
+                badgeClass = 'badge-correct';
+                badgeText = 'EXACT SCORE';
+                badgeColor = 'rgba(0,230,118,0.15)';
+              } else if (correctResult) {
+                badgeClass = 'badge-partial';
+                badgeText = 'CORRECT RESULT';
+                badgeColor = 'rgba(255,215,64,0.15)';
+              } else {
+                badgeClass = 'badge-wrong';
+                badgeText = 'WRONG';
+                badgeColor = 'rgba(255,82,82,0.15)';
+              }
+
+              return (
+                <div key={i} className="match-card reveal rounded-xl p-4" style={{ background: 'hsl(var(--card))', border: `1px solid ${r.tier === 'premium' ? 'rgba(255,215,64,0.25)' : 'hsl(var(--border))'}` }}>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs" style={{ color: 'hsl(var(--muted))' }}>{r.league}</span>
+                      {r.tier === 'premium' && <span className="premium-badge"><i className="fas fa-crown" style={{ fontSize: '7px' }}></i> 2x</span>}
+                    </div>
+                    <span className="text-xs px-2 py-1 rounded-full font-semibold" style={{ background: badgeColor }}>
+                      {badgeText} +{r.points}pts
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 flex-1">
+                      {getTeamCrest(r.home)}
+                      <span className="text-sm font-semibold">{r.home}</span>
+                    </div>
+                    <div className="flex items-center gap-2 mx-4">
+                      <span className="text-xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>{r.homeScore}</span>
+                      <span className="text-sm" style={{ color: 'hsl(var(--muted))' }}>-</span>
+                      <span className="text-xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>{r.awayScore}</span>
+                    </div>
+                    <div className="flex items-center gap-2 flex-1 justify-end">
+                      <span className="text-sm font-semibold">{r.away}</span>
+                      {getTeamCrest(r.away)}
+                    </div>
+                  </div>
+                  <div className="text-center mt-2 text-xs" style={{ color: 'hsl(var(--muted))' }}>
+                    Your prediction: {r.userPred.home} - {r.userPred.away}{r.tier === 'premium' ? ' · 2x' : ''}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <div style={{ height: '1px', background: 'linear-gradient(90deg,transparent,hsl(var(--border)),transparent)', maxWidth: '1280px', margin: '0 auto' }}></div>
+
       {/* Leaderboard Section */}
       <section id="leaderboard" className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
@@ -599,6 +731,180 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      <div style={{ height: '1px', background: 'linear-gradient(90deg,transparent,hsl(var(--border)),transparent)', maxWidth: '1280px', margin: '0 auto' }}></div>
+
+      {/* Stats Section */}
+      <section id="stats" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="reveal flex items-center gap-3 mb-10">
+            <i className="fas fa-chart-line" style={{ color: 'hsl(var(--accent))' }}></i>
+            <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>YOUR STATISTICS</h2>
+            <div className="flex-1 h-px ml-4" style={{ background: 'hsl(var(--border))' }}></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-semibold" style={{ color: 'hsl(var(--muted))' }}>Total Points</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,230,118,0.1)' }}>
+                  <i className="fas fa-star" style={{ color: 'hsl(var(--accent))' }}></i>
+                </div>
+              </div>
+              <div className="text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--accent))' }}>1,240</div>
+              <div className="text-sm mt-2" style={{ color: 'hsl(var(--muted))' }}>
+                <span style={{ color: 'hsl(var(--accent))' }}>+85</span> this week
+              </div>
+            </div>
+
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-semibold" style={{ color: 'hsl(var(--muted))' }}>Prediction Accuracy</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,215,64,0.1)' }}>
+                  <i className="fas fa-bullseye" style={{ color: 'hsl(var(--accent2))' }}></i>
+                </div>
+              </div>
+              <div className="text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--accent2))' }}>67%</div>
+              <div className="mt-3">
+                <div className="stat-bar" style={{ background: 'hsl(var(--bg))' }}>
+                  <div className="stat-fill" style={{ background: 'hsl(var(--accent2))', width: '67%' }}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-semibold" style={{ color: 'hsl(var(--muted))' }}>Current Streak</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,82,82,0.1)' }}>
+                  <i className="fas fa-fire" style={{ color: 'hsl(var(--danger))' }}></i>
+                </div>
+              </div>
+              <div className="text-4xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--accent2))' }}>
+                5 <span className="text-lg" style={{ color: 'hsl(var(--muted))' }}>in a row</span>
+              </div>
+              <div className="text-sm mt-2" style={{ color: 'hsl(var(--muted))' }}>Best: 11 in a row</div>
+            </div>
+
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-semibold" style={{ color: 'hsl(var(--muted))' }}>Account Tier</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,230,118,0.1)' }}>
+                  <i className="fas fa-futbol" style={{ color: 'hsl(var(--accent))' }}></i>
+                </div>
+              </div>
+              <div className="text-2xl font-bold" style={{ fontFamily: "'Oswald', sans-serif", color: 'hsl(var(--fg))' }}>
+                {isPremium ? 'PREMIUM' : 'FREE'}
+              </div>
+              <button
+                onClick={() => !isPremium && setShowUpgradeModal(true)}
+                className="text-xs mt-2 px-3 py-1 rounded-full font-semibold"
+                style={{
+                  background: isPremium ? 'rgba(0,230,118,0.1)' : 'rgba(255,215,64,0.06)',
+                  color: isPremium ? 'hsl(var(--accent))' : 'hsl(var(--premium))',
+                  border: isPremium ? '1px solid rgba(0,230,118,0.2)' : '1px solid rgba(255,215,64,0.25)',
+                  cursor: isPremium ? 'default' : 'pointer'
+                }}
+              >
+                {isPremium ? 'Active' : 'Upgrade'}
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <h3 className="text-lg font-bold mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>PREDICTION BREAKDOWN</h3>
+              <div className="space-y-4">
+                {[
+                  { label: 'Exact Score', value: 23, color: 'hsl(var(--accent))' },
+                  { label: 'Correct Result', value: 44, color: 'hsl(var(--accent2))' },
+                  { label: 'Wrong', value: 33, color: 'hsl(var(--danger))' },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span style={{ color: 'hsl(var(--fg))' }}>{item.label}</span>
+                      <span style={{ color: item.color, fontWeight: 700 }}>{item.value}%</span>
+                    </div>
+                    <div className="stat-bar" style={{ background: 'hsl(var(--bg))' }}>
+                      <div className="stat-fill" style={{ background: item.color, width: `${item.value}%` }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl p-6 reveal" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}>
+              <h3 className="text-lg font-bold mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>POINTS HISTORY</h3>
+              <div className="text-center text-sm" style={{ color: 'hsl(var(--muted))', padding: '60px 20px' }}>
+                <i className="fas fa-chart-line text-3xl mb-4" style={{ color: 'hsl(var(--accent))', display: 'block' }}></i>
+                Points history chart will render here
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6" style={{ background: 'hsl(var(--bg2))', borderTop: '1px solid hsl(var(--border))' }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 mb-10">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--accent))' }}>
+                  <i className="fas fa-futbol text-xs" style={{ color: 'hsl(var(--bg))' }}></i>
+                </div>
+                <span className="text-lg font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>
+                  MATCH<span style={{ color: 'hsl(var(--accent))' }}>MIND</span>
+                </span>
+              </div>
+              <p className="text-sm" style={{ color: 'hsl(var(--muted))', lineHeight: '1.7' }}>
+                The ultimate football prediction platform. Test your knowledge against the best.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-bold mb-4" style={{ fontFamily: "'Oswald', sans-serif", letterSpacing: '0.1em', color: 'hsl(var(--muted))' }}>PLATFORM</h4>
+              <div className="space-y-2">
+                <a href="#predictions" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Predictions</a>
+                <a href="#live" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Live Scores</a>
+                <a href="#leaderboard" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Leaderboard</a>
+                <a href="#stats" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Statistics</a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-bold mb-4" style={{ fontFamily: "'Oswald', sans-serif", letterSpacing: '0.1em', color: 'hsl(var(--muted))' }}>PREMIUM</h4>
+              <div className="space-y-2">
+                <a href="#premium" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Features</a>
+                <button onClick={() => setShowUpgradeModal(true)} className="block text-sm" style={{ color: 'hsl(var(--premium))', textDecoration: 'none', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+                  Upgrade
+                </button>
+                <a href="#" className="block text-sm" style={{ color: 'hsl(var(--fg))', textDecoration: 'none' }}>Pricing</a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-bold mb-4" style={{ fontFamily: "'Oswald', sans-serif", letterSpacing: '0.1em', color: 'hsl(var(--muted))' }}>CONNECT</h4>
+              <div className="flex gap-3">
+                <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Twitter">
+                  <i className="fab fa-x-twitter"></i>
+                </a>
+                <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Discord">
+                  <i className="fab fa-discord"></i>
+                </a>
+                <a href="#" className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', color: 'hsl(var(--muted))', textDecoration: 'none' }} aria-label="Instagram">
+                  <i className="fab fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6" style={{ borderTop: '1px solid hsl(var(--border))' }}>
+            <p className="text-xs text-center" style={{ color: 'hsl(var(--muted))' }}>
+              2024 MatchMind. All rights reserved. Not affiliated with any football association.
+            </p>
+          </div>
+        </div>
+      </footer>
 
       {/* Upgrade Modal */}
       {showUpgradeModal && (
