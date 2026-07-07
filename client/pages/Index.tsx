@@ -4,7 +4,7 @@ import { useUpgrade } from '@/contexts/UpgradeContext';
 import { TeamCrest } from '@/components/TeamCrest';
 import { useParticleAnimation } from '@/hooks/useParticleAnimation';
 import { UPCOMING_MATCHES } from '@/data/matches';
-import { Football, Crown, Coins, TrendingUp, Flame, Zap } from 'lucide-react';
+import { Trophy, Crown, Coins, TrendingUp, Flame, Zap } from 'lucide-react';
 
 export default function Index() {
   const { isPremium, userPoints, setUserPoints, userPredictions, setUserPredictions } = useUser();
@@ -46,7 +46,7 @@ export default function Index() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="/" className="flex items-center gap-3" style={{ textDecoration: 'none' }}>
             <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--accent))' }}>
-              <Football size={16} style={{ color: 'hsl(var(--bg))' }} />
+              <Trophy size={16} style={{ color: 'hsl(var(--bg))' }} />
             </div>
             <span className="text-xl font-bold tracking-wide" style={{ fontFamily: "'Oswald', sans-serif" }}>
               MATCH<span style={{ color: 'hsl(var(--accent))' }}>MIND</span>
@@ -382,7 +382,7 @@ export default function Index() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--accent))' }}>
-                  <Football size={14} style={{ color: 'hsl(var(--bg))' }} />
+                  <Trophy size={14} style={{ color: 'hsl(var(--bg))' }} />
                 </div>
                 <span className="text-lg font-bold" style={{ fontFamily: "'Oswald', sans-serif" }}>
                   MATCH<span style={{ color: 'hsl(var(--accent))' }}>MIND</span>
