@@ -1,8 +1,8 @@
 export const UPCOMING_MATCHES = [
-  { id: 'u1', home: 'Liverpool', away: 'Man City', date: 'Sat 14 Dec', time: '17:30', league: 'Premier League', homeWin: 35, draw: 25, awayWin: 40, tier: 'premium' as const },
+  { id: 'u1', home: 'Liverpool', away: 'Man City', date: 'Sat 14 Dec', time: '17:30', league: 'Premier League', homeWin: 35, draw: 25, awayWin: 40, tier: 'free' as const },
   { id: 'u2', home: 'Tottenham', away: 'Newcastle', date: 'Sat 14 Dec', time: '15:00', league: 'Premier League', homeWin: 40, draw: 28, awayWin: 32, tier: 'free' as const },
-  { id: 'u3', home: 'Real Madrid', away: 'Barcelona', date: 'Sun 15 Dec', time: '21:00', league: 'La Liga', homeWin: 38, draw: 26, awayWin: 36, tier: 'premium' as const },
-  { id: 'u4', home: 'Juventus', away: 'Inter', date: 'Sun 15 Dec', time: '20:45', league: 'Serie A', homeWin: 30, draw: 35, awayWin: 35, tier: 'premium' as const },
+  { id: 'u3', home: 'Real Madrid', away: 'Barcelona', date: 'Sun 15 Dec', time: '21:00', league: 'La Liga', homeWin: 38, draw: 26, awayWin: 36, tier: 'free' as const },
+  { id: 'u4', home: 'Juventus', away: 'Inter', date: 'Sun 15 Dec', time: '20:45', league: 'Serie A', homeWin: 30, draw: 35, awayWin: 35, tier: 'free' as const },
   { id: 'u5', home: 'Aston Villa', away: 'Brighton', date: 'Sat 14 Dec', time: '15:00', league: 'Premier League', homeWin: 45, draw: 28, awayWin: 27, tier: 'free' as const },
 ];
 
